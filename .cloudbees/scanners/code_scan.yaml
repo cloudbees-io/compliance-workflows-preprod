@@ -88,7 +88,7 @@ jobs:
           EXECUTION_ROLE: "DECORATOR"
         run: /app/plugin-gitlab -mode single
 
-      - name: Grok Build Inventory
+      - name: Grok Inventory
         if: ${{ steps.plan.outputs.cursor-inventory == 'true' }}
         uses: docker://020229604682.dkr.ecr.us-east-1.amazonaws.com/actions/assets-cursor:latest
         env:
@@ -96,7 +96,7 @@ jobs:
           EXECUTION_ROLE: "MASTER"
         run: /app/plugin-cursor -mode single
 
-      - name: Grok Build Metadata
+      - name: Grok Metadata
         if: ${{ steps.plan.outputs.cursor-decorator == 'true' }}
         uses: docker://020229604682.dkr.ecr.us-east-1.amazonaws.com/actions/assets-cursor:latest
         env:
